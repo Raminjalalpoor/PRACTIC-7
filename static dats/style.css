@@ -1,0 +1,52 @@
+:root {
+    --ink: #13213c;
+    --muted: #667085;
+    --primary: #2563eb;
+    --surface: #ffffff;
+    --page: #f4f7fb;
+    --border: #e5eaf2;
+}
+
+body { background: var(--page); color: var(--ink); font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+.navbar { background: #101d38; min-height: 68px; }
+.navbar-brand { font-weight: 700; }
+.brand-mark { display: grid; place-items: center; width: 34px; height: 34px; background: var(--primary); border-radius: 10px; }
+.hero { min-height: calc(100vh - 116px); display: flex; align-items: center; padding: 70px 0; background: radial-gradient(circle at 15% 15%, #e1ecff, transparent 32%), var(--page); }
+.eyebrow { color: var(--primary); font-size: .76rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+.upload-card, .filter-panel, .metric-card, .chart-card, .table-card, .insight-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; box-shadow: 0 8px 30px rgba(25, 42, 70, .06); }
+.upload-card { padding: 30px; }
+.drop-zone { min-height: 220px; border: 2px dashed #b9c7dd; border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: var(--muted); cursor: pointer; text-align: center; transition: .2s ease; }
+.drop-zone:hover, .drop-zone.dragging { border-color: var(--primary); background: #f4f8ff; }
+.drop-zone strong { color: var(--ink); }
+.upload-icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: #e8f0ff; color: var(--primary); font-size: 1.6rem; font-weight: 600; }
+.sample-link { display: block; text-align: center; margin-top: 18px; font-size: .9rem; }
+.btn { border-radius: 10px; font-weight: 650; }
+.btn-primary { background: var(--primary); border-color: var(--primary); }
+.filter-panel { padding: 20px; }
+.form-label { font-size: .82rem; font-weight: 700; }
+.form-control, .form-select { min-height: 43px; border-color: #d8e0eb; border-radius: 10px; }
+.metric-card { height: 100%; min-height: 126px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; }
+.metric-card span { color: var(--muted); font-size: .82rem; }
+.metric-card strong { font-size: 1.45rem; line-height: 1.2; }
+.metric-card.accent { background: #173b7a; color: white; border-color: #173b7a; }
+.metric-card.accent span { color: #cbdcff; }
+.metric-card .product-name { font-size: 1.12rem; overflow-wrap: anywhere; }
+.chart-card { padding: 8px; height: 100%; min-height: 360px; overflow: hidden; }
+.chart-card .plotly-graph-div { width: 100% !important; }
+.insight-card { min-height: 190px; padding: 25px; }
+.insight-card h3 { margin: 14px 0 8px; font-size: 1.45rem; }
+.insight-card p { color: var(--muted); margin: 0; }
+.forecast { background: linear-gradient(135deg, #eaf2ff, #fff); }
+.recommendation { background: linear-gradient(135deg, #e9fbf2, #fff); }
+.recommendation .eyebrow { color: #128054; }
+.table-card { overflow: hidden; }
+.table th { padding: 14px 22px; color: var(--muted); background: #f8fafc; border-bottom-width: 1px; font-size: .76rem; text-transform: uppercase; letter-spacing: .04em; white-space: nowrap; }
+.table td { padding: 14px 22px; border-color: #edf0f4; white-space: nowrap; }
+
+@media (max-width: 767px) {
+    .hero { padding: 45px 0; }
+    .display-4 { font-size: 2.35rem; }
+    .upload-card { padding: 20px; }
+    .chart-card { min-height: 320px; }
+}
+

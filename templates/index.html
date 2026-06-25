@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Загрузка данных — Аналитика продаж{% endblock %}
+{% block content %}
+<section class="hero">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <span class="eyebrow">Умная аналитика продаж</span>
+                <h1 class="display-4 fw-bold mt-3">Данные, которые помогают продавать больше</h1>
+                <p class="lead text-secondary mt-3">Загрузите отчёт магазина, получите ключевые показатели, наглядные графики и прогноз спроса.</p>
+                <div class="d-flex gap-4 mt-4 small text-secondary flex-wrap">
+                    <span>CSV и Excel</span><span>До 16 МБ</span><span>Отчёт в XLSX</span>
+                </div>
+            </div>
+            <div class="col-lg-5 offset-lg-1">
+                <div class="upload-card">
+                    <h2 class="h4 fw-bold">Загрузить продажи</h2>
+                    <p class="text-secondary">Обязательные столбцы: Дата, Товар, Количество, Цена.</p>
+                    {% with messages = get_flashed_messages(with_categories=true) %}
+                        {% for category, message in messages %}
+                            <div class="alert alert-{{ category }}">{{ message }}</div>
+                        {% endfor %}
+                    {% endwith %}
+                    <form action="{{ url_for('upload') }}" method="post" enctype="multipart/form-data">
+                        <label class="drop-zone" for="file">
+                            <span class="upload-icon">↑</span>
+                            <strong id="file-label">Выберите CSV или XLSX</strong>
+                            <span>или перетащите файл в это поле</span>
+                            <input class="visually-hidden" type="file" id="file" name="file" accept=".csv,.xlsx" required>
+                        </label>
+                        <button class="btn btn-primary btn-lg w-100 mt-3" type="submit">Проанализировать данные</button>
+                    </form>
+                    <a class="sample-link" href="{{ url_for('static', filename='example_sales.csv') }}" download>Скачать пример CSV</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+const input = document.getElementById('file');
+const zone = document.querySelector('.drop-zone');
+input.addEventListener('change', () => {
+    if (input.files.length) document.getElementById('file-label').textContent = input.files[0].name;
+});
+['dragenter', 'dragover'].forEach(name => zone.addEventListener(name, event => {
+    event.preventDefault(); zone.classList.add('dragging');
+}));
+['dragleave', 'drop'].forEach(name => zone.addEventListener(name, event => {
+    event.preventDefault(); zone.classList.remove('dragging');
+    if (name === 'drop' && event.dataTransfer.files.length) {
+        input.files = event.dataTransfer.files;
+        document.getElementById('file-label').textContent = input.files[0].name;
+    }
+}));
+</script>
+{% endblock %}
+
